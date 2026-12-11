@@ -35,6 +35,39 @@ int print_string(char *s)
 }
 
 /**
+ * print_number - writes a signed integer to stdout
+ * @n: number to write
+ *
+ * Return: number of characters printed, or -1 on error
+ */
+int print_number(int n)
+{
+	unsigned int num = n, divisor = 1;
+	int count = 0;
+
+	if (n < 0)
+	{
+		if (_putchar('-') == -1)
+			return (-1);
+		count++;
+		num = -num;
+	}
+
+	while (num / divisor > 9)
+		divisor *= 10;
+
+	while (divisor > 0)
+	{
+		if (_putchar((num / divisor) % 10 + '0') == -1)
+			return (-1);
+		count++;
+		divisor /= 10;
+	}
+
+	return (count);
+}
+
+/**
  * handle_specifier - prints the argument that matches a specifier
  * @specifier: character found after '%'
  * @args: pointer to the argument list
@@ -48,6 +81,9 @@ int handle_specifier(char specifier, va_list *args)
 
 	if (specifier == 's')
 		return (print_string(va_arg(*args, char *)));
+
+	if (specifier == 'd' || specifier == 'i')
+		return (print_number(va_arg(*args, int)));
 
 	if (specifier == '%')
 		return (_putchar('%'));
