@@ -3,7 +3,7 @@
 A simplified version of the C `printf` function (Holberton School project).
 
 ## Prototype
-`int _printf(const char *format, ...);`
+`int _printf(const char *format, ....);`
 
 Returns the number of characters printed, or -1 on error.
 
