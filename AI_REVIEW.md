@@ -1,5 +1,10 @@
-Tool: ChatGPT 
- Input: AI_PROMPT.md attached Message sent: "Follow the instructions in the attached file."
+Tool: ChatGPT (model: GPT-6)
+
+Date: 29 December 2026
+
+Input: AI_PROMPT.md attached
+
+Message sent: "Follow the instructions in the attached file."
 
 C Code Review – Simplified _printf
 
