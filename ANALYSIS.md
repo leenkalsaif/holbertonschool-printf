@@ -37,7 +37,7 @@ _printf()                      parses the format string, keeps the count
 ### Limitations and constraints
 
 - Only `c`, `s`, `d`, `i` and `%` are supported, with no flags, width, precision or length modifiers.
-- Compiled with `-Wall -Werror -Wextra -pedantic -std=gnu89`.
+- Compiled with `gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c`.
 
 ## Task 1: Focus Area Selection
 
@@ -48,7 +48,7 @@ _printf()                      parses the format string, keeps the count
 **What I will examine in depth:**
 
 - `_printf("abc%")` prints `abc` and then returns `-1`.
-- `"%5d"` leaves its argument unused, which can shift the arguments for later specifiers.
+- `_printf("%5d %d", 10, 20)` treats `%5` as an unknown sequence, leaving the first integer argument unused. The following `%d` therefore consumes `10` instead of `20`.
 - An interrupted `write` is not retried.
 - `count` is an `int` with no overflow check.
 - `"(null)"` is an implementation choice that the C standard does not guarantee.
@@ -64,12 +64,12 @@ The purpose was to evaluate the AI's ability to understand and review a C codeba
 
 ### 2.2 Review Scope
 
-I provided the complete project codebase, including:
+I provided the complete project context and source code, including:
 
 - `_printf.c`
 - `helpers.c`
 - `main.h`
-
+- `README.md`
 I also provided the project context and compilation requirements.
 
 The AI was asked to evaluate the following areas:
